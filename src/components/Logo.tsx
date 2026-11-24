@@ -51,11 +51,6 @@ export default function Logo({ size = "md", showTagline = false, className = "" 
             AI
           </span>
         </div>
-        {showTagline && (
-          <span className="text-[10px] font-mono tracking-wider uppercase text-[#A1A5AD] -mt-0.5">
-            AI Hardware Testing
-          </span>
-        )}
       </div>
     </Link>
   );

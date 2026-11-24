@@ -53,7 +53,7 @@ export default function FoundersSection() {
                   </h3>
 
                   <p className="text-xs font-mono text-[#FF4545] mb-3">
-                    {founder.focusArea}
+                    {founder.role}
                   </p>
 
                   <p className="text-xs text-[#A1A5AD] leading-relaxed mb-6">

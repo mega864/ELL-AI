@@ -1,33 +1,83 @@
 "use client";
 
-import React from "react";
-import { ShieldCheck } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { ShieldCheck, ArrowRight } from "lucide-react";
+
+const cards = [
+  {
+    tag: "NORMAL CONDITIONS",
+    description: "The obstacle is clear and the motor runs slowly.",
+    question: "Does it see the obstacle and stop?",
+    pressure: 33,
+    borderClass: "border-[#2E2C2C]",
+    glowClass: "",
+  },
+  {
+    tag: "NEAR THE LIMIT",
+    description: "The obstacle is near, the motor is faster, or the signal is weak.",
+    question: "Does it still stop without a long delay?",
+    pressure: 66,
+    borderClass: "border-[#FF4545]/40",
+    glowClass: "",
+  },
+  {
+    tag: "BEYOND THE LIMIT",
+    description: "The obstacle is out of range, or the sensor readings are missing or late.",
+    question: "Does it raise a warning and respond safely?",
+    pressure: 100,
+    borderClass: "border-[#FF4545]",
+    glowClass: "shadow-[0_0_28px_0_rgba(255,69,69,0.22)]",
+  },
+];
+
+function PressureBar({ pressure, animate }: { pressure: number; animate: boolean }) {
+  const [fill, setFill] = useState(0);
+
+  useEffect(() => {
+    if (!animate) return;
+    const t = setTimeout(() => setFill(pressure), 80);
+    return () => clearTimeout(t);
+  }, [animate, pressure]);
+
+  return (
+    <div
+      className="h-1.5 w-full rounded-full bg-[#2E2C2C] overflow-hidden"
+      aria-hidden="true"
+    >
+      <div
+        className="h-full rounded-full bg-[#FF4545]"
+        style={{
+          width: `${fill}%`,
+          transition: "width 700ms ease-out",
+        }}
+      />
+    </div>
+  );
+}
 
 export default function DemoSection() {
-  const cards = [
-    {
-      tag: "Everyday test",
-      description: "The obstacle is clear and the motor runs slowly.",
-      question: "Does it see the obstacle and stop?",
-      color: "border-[#2E2C2C]",
-    },
-    {
-      tag: "Close to the limit",
-      description: "The obstacle is near, the motor is faster, or the signal is weak.",
-      question: "Does it still stop without a long delay?",
-      color: "border-[#FF4545]/30",
-    },
-    {
-      tag: "Beyond the limit",
-      description: "The obstacle is out of range, or the sensor readings are missing or late.",
-      question: "Does it raise a warning and respond safely?",
-      color: "border-[#2E2C2C]",
-    },
-  ];
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    if (mq.matches) {
+      setInView(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setInView(true); },
+      { threshold: 0.2 }
+    );
+    if (sectionRef.current) obs.observe(sectionRef.current);
+    return () => obs.disconnect();
+  }, []);
 
   return (
     <section id="demo" className="py-24">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6" ref={sectionRef}>
 
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
@@ -38,83 +88,96 @@ export default function DemoSection() {
             Does it stop in time? We test that.
           </h2>
           <p className="text-lg text-[#A1A5AD] leading-relaxed">
-            To show how ELL-AI works, we built a small model of a car&apos;s emergency braking system. Distance sensors watch for an obstacle, and a small motor must stop when one appears. The AI then tests how well it really works.
+            We built emergency braking prototype: Distance sensors watch for an obstacle, a motor must stop in time, and ELL-AI pushes it to find where it breaks.
           </p>
         </div>
 
-        {/* Simple SVG Illustration */}
-        <div className="mb-10 flex items-center justify-center gap-4 sm:gap-8 py-6 px-4 rounded-xl bg-[#212121] border border-[#2E2C2C]">
-          {/* Obstacle */}
-          <div className="flex flex-col items-center gap-1.5">
-            <div className="w-10 h-14 sm:w-12 sm:h-16 rounded-md bg-[#2E2C2C] border border-[#403D3D] flex items-center justify-center">
-              <div className="w-4 h-6 bg-[#403D3D] rounded-sm" />
-            </div>
-            <span className="text-[10px] font-mono text-[#A1A5AD] uppercase tracking-wider">Obstacle</span>
-          </div>
+        {/* Pressure progression: connector line + cards */}
+        <div className="relative mb-8">
 
-          {/* Arrow */}
-          <svg viewBox="0 0 60 20" className="w-10 sm:w-16 text-[#FF4545]" fill="none">
-            <path d="M2 10 H52 M42 2 L52 10 L42 18" stroke="#FF4545" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          {/* Horizontal connector line — desktop */}
+          <div
+            className="hidden md:block absolute left-0 right-0 h-px bg-gradient-to-r from-[#2E2C2C] via-[#FF4545]/50 to-[#FF4545]"
+            style={{ top: "28px" }}
+            aria-hidden="true"
+          />
 
-          {/* Sensor */}
-          <div className="flex flex-col items-center gap-1.5">
-            <div className="w-10 h-14 sm:w-12 sm:h-16 rounded-md bg-[#212121] border border-[#FF4545]/40 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#FF4545]" fill="none">
-                <circle cx="12" cy="12" r="3" fill="#FF4545" />
-                <path d="M12 2C6.5 2 2 6.5 2 12" stroke="#FF4545" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
-                <path d="M12 6C8.7 6 6 8.7 6 12" stroke="#FF4545" strokeWidth="1.5" strokeLinecap="round" opacity="0.7" />
-              </svg>
-            </div>
-            <span className="text-[10px] font-mono text-[#A1A5AD] uppercase tracking-wider">Sensor</span>
-          </div>
+          {/* Vertical connector line — mobile */}
+          <div
+            className="md:hidden absolute left-[15px] top-0 bottom-0 w-px bg-gradient-to-b from-[#2E2C2C] via-[#FF4545]/50 to-[#FF4545]"
+            aria-hidden="true"
+          />
 
-          {/* Arrow */}
-          <svg viewBox="0 0 60 20" className="w-10 sm:w-16 text-[#FF4545]" fill="none">
-            <path d="M2 10 H52 M42 2 L52 10 L42 18" stroke="#FF4545" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+            {cards.map((card, i) => (
+              <div
+                key={card.tag}
+                className={`
+                  relative flex flex-col
+                  pl-8 md:pl-0
+                `}
+              >
+                {/* Mobile: dot on vertical line */}
+                <div
+                  className="md:hidden absolute left-[9px] top-6 w-3 h-3 rounded-full border-2 border-[#FF4545] bg-[#1E1C1C] z-10"
+                  aria-hidden="true"
+                />
 
-          {/* Motor Stop */}
-          <div className="flex flex-col items-center gap-1.5">
-            <div className="w-10 h-14 sm:w-12 sm:h-16 rounded-md bg-[#212121] border border-[#2E2C2C] flex items-center justify-center">
-              <div className="w-5 h-5 rounded-full border-2 border-white flex items-center justify-center">
-                <div className="w-2 h-2 bg-[#FF4545] rounded-full" />
+                {/* Card */}
+                <div
+                  className={`
+                    flex flex-col gap-3 p-5 rounded-xl bg-[#212121] border ${card.borderClass} ${card.glowClass}
+                    h-full
+                  `}
+                >
+                  {/* Tag with dot on desktop */}
+                  <div className="flex items-center gap-2">
+                    <div
+                      className="hidden md:block w-2.5 h-2.5 rounded-full flex-shrink-0"
+                      style={{
+                        backgroundColor: i === 0 ? "#2E2C2C" : i === 1 ? "rgba(255,69,69,0.5)" : "#FF4545",
+                      }}
+                      aria-hidden="true"
+                    />
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#FF4545]">
+                      {card.tag}
+                    </span>
+                  </div>
+
+                  <p className="text-sm text-[#A1A5AD] leading-relaxed flex-1">{card.description}</p>
+
+                  <div className="pt-3 border-t border-[#2E2C2C]">
+                    <p className="text-sm font-semibold text-white leading-snug mb-3">
+                      {card.question}
+                    </p>
+                    <PressureBar pressure={card.pressure} animate={inView} />
+                  </div>
+                </div>
               </div>
-            </div>
-            <span className="text-[10px] font-mono text-[#A1A5AD] uppercase tracking-wider">Motor stop</span>
+            ))}
           </div>
-        </div>
-
-        {/* 3 Test Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          {cards.map((card, i) => (
-            <div
-              key={i}
-              className={`p-6 rounded-xl bg-[#212121] border ${card.color} flex flex-col gap-4`}
-            >
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#FF4545] block mb-2">
-                  {card.tag}
-                </span>
-                <p className="text-sm text-[#A1A5AD] leading-relaxed">{card.description}</p>
-              </div>
-              <div className="pt-4 border-t border-[#2E2C2C]">
-                <p className="text-sm font-semibold text-white leading-snug">
-                  &ldquo;{card.question}&rdquo;
-                </p>
-              </div>
-            </div>
-          ))}
         </div>
 
         {/* Result line */}
-        <div className="p-5 rounded-xl bg-[#212121] border border-[#2E2C2C]">
+        <div className="p-5 rounded-xl bg-[#212121] border border-[#2E2C2C] mb-5">
           <div className="flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-[#FF4545] mt-0.5 shrink-0" />
+            <ShieldCheck className="w-5 h-5 text-[#FF4545] mt-0.5 shrink-0" aria-hidden="true" />
             <p className="text-base font-bold text-white leading-relaxed">
-              The AI shows where the system works well, where it struggles, and what to improve.
+              ELL-AI shows where the system works well, where it struggles, and what to improve.
             </p>
           </div>
+        </div>
+
+        {/* Footer row */}
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-sm text-[#A1A5AD]">Want to see our prototype?</span>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[#FF4545] hover:underline"
+          >
+            Talk to us
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
         </div>
 
       </div>

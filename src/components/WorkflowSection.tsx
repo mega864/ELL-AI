@@ -14,19 +14,19 @@ export default function WorkflowSection() {
     {
       num: "01",
       title: "Describe",
-      text: "Tell us what the product should do, in plain words.",
+      text: "Tell ELL-AI what your product should do, in plain words.",
       icon: FileText,
     },
     {
       num: "02",
       title: "Test",
-      text: "The AI writes a set of tests, from normal use to extreme cases, and runs them once your engineer approves.",
+      text: "ELL-AI writes a set of tests, from normal use to extreme cases, and runs them once your engineer approves.",
       icon: Cpu,
     },
     {
       num: "03",
       title: "Find",
-      text: "It compares what should happen with what did happen, and spots the failures.",
+      text: "ELL-AI compares what should happen with what did happen, and spots the failures.",
       icon: Search,
     },
     {
@@ -44,7 +44,7 @@ export default function WorkflowSection() {
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
           <div className="text-sm sm:text-base font-semibold uppercase tracking-wider text-[#FF4545] mb-3">
-            How it works
+            How ELL-AI works
           </div>
           <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight mb-4">
             How ELL-AI turns testing into clear answers.
@@ -82,7 +82,7 @@ export default function WorkflowSection() {
         <div className="p-4 rounded-lg bg-[#212121] border border-[#2E2C2C] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#A1A5AD]">
           <div className="flex items-center gap-2 text-white font-medium">
             <ShieldCheck className="w-4 h-4 text-[#FF4545] shrink-0" />
-            <span>AI suggests. Engineers approve and sign off. Tests always stay within limits you set.</span>
+            <span>ELL-AI suggests. Engineers approve and sign off. Tests always stay within limits you set.</span>
           </div>
         </div>
 

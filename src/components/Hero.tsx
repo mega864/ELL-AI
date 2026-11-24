@@ -36,7 +36,7 @@ export default function Hero() {
               href="#demo"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#212121]/90 backdrop-blur-sm border border-[#2E2C2C] text-sm font-medium text-white transition-all hover:border-[#FF4545]/50 hover:bg-[#262424]"
             >
-              See it in action
+              See ELL-AI in action
             </a>
           </div>
         </div>
