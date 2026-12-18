@@ -23,29 +23,29 @@ export default function Footer({ onNavigate }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="text-[#B9B3A8] pt-12 pb-10 bg-[#0C0C0E]">
+    <footer className="text-[#A6AAB4] pt-12 pb-10 bg-[#111216]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-[#2E2A24]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-[#262830]">
 
           {/* Brand Col */}
           <div className="md:col-span-5 space-y-4">
             <Logo size="md" onClick={() => onNavigate?.("#hero")} />
-            <p className="text-xs text-[#B9B3A8] max-w-sm leading-relaxed">
+            <p className="text-xs text-[#A6AAB4] max-w-sm leading-relaxed">
               {SITE_CONFIG.statement}
             </p>
-            <p className="text-[11px] font-mono text-[#E0B04A]">
+            <p className="text-[11px] font-mono text-[#D9B36C]">
               Connects through standard test equipment. Engineers always review and sign off.
             </p>
             <a
               href={SITE_CONFIG.companyLinkedInUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 pt-1 text-xs font-mono text-[#F4EFE6] hover:text-[#8DB8E8] transition-colors"
+              className="inline-flex items-center gap-2 pt-1 text-xs font-mono text-[#F4EFE6] hover:text-[#D9B36C] transition-colors"
             >
-              <LinkedInIcon className="w-3.5 h-3.5 text-[#8DB8E8]" />
+              <LinkedInIcon className="w-3.5 h-3.5 text-[#D9B36C]" />
               <span>ELL-AI Company LinkedIn</span>
-              <ArrowUpRight className="w-3 h-3 text-[#8DB8E8]" />
+              <ArrowUpRight className="w-3 h-3 text-[#D9B36C]" />
             </a>
           </div>
 
@@ -64,7 +64,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                     onNavigate(item.href);
                   }
                 }}
-                className="block text-[#B9B3A8] hover:text-[#F4EFE6] transition-colors py-1"
+                className="block text-[#A6AAB4] hover:text-[#F4EFE6] transition-colors py-1"
               >
                 {item.label}
               </a>
@@ -84,13 +84,13 @@ export default function Footer({ onNavigate }: FooterProps) {
                     href={f.linkedInUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#B9B3A8] hover:text-[#8DB8E8] transition-colors p-1"
+                    className="text-[#A6AAB4] hover:text-[#D9B36C] transition-colors p-1"
                     aria-label={`${f.name} LinkedIn`}
                   >
                     <LinkedInIcon className="w-3.5 h-3.5" />
                   </a>
                 ) : (
-                  <span className="text-[10px] font-mono text-[#B9B3A8]/50">Pending</span>
+                  <span className="text-[10px] font-mono text-[#A6AAB4]/50">Pending</span>
                 )}
               </div>
             ))}
@@ -99,12 +99,12 @@ export default function Footer({ onNavigate }: FooterProps) {
         </div>
 
         {/* Bottom copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-[#B9B3A8]/70 gap-3">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-[#A6AAB4]/70 gap-3">
           <span>&copy; {currentYear} ELL-AI. All rights reserved.</span>
           <div className="flex items-center gap-3 text-[11px]">
             <span>Continuous Hardware Validation</span>
             <span>/</span>
-            <span className="text-[#8DB8E8]">Engineer in control</span>
+            <span className="text-[#D9B36C]">Engineer in control</span>
           </div>
         </div>
 

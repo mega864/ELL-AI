@@ -34,13 +34,13 @@ export default function PilotSection() {
 
         {/* Section Header */}
         <div className="max-w-4xl mb-8">
-          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#E0B04A] mb-3">
+          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#D9B36C] mb-3">
             How we work with you
           </div>
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#F4EFE6] tracking-tight leading-[1.45] mb-4">
+          <h2 className="font-display font-semibold text-lg sm:text-2xl lg:text-3xl text-[#F4EFE6] tracking-tight leading-snug mb-4">
             Start small. See the proof.
           </h2>
-          <p className="text-base sm:text-lg text-[#B9B3A8] leading-relaxed">
+          <p className="text-sm sm:text-lg text-[#A6AAB4] leading-relaxed">
             No big commitment. We pick one thing to test and show you clear results.
           </p>
         </div>
@@ -48,14 +48,14 @@ export default function PilotSection() {
         {/* 4 Steps Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-14">
           {steps.map((st) => (
-            <div key={st.step} className="pt-5 border-t border-[#2E2A24] flex flex-col">
-              <span className="font-serif text-2xl text-[#E0B04A] block mb-3">
+            <div key={st.step} className="pt-5 border-t border-[#262830] flex flex-col">
+              <span className="font-display font-semibold text-2xl text-[#D9B36C] block mb-3">
                 {st.step}
               </span>
               <h3 className="text-base font-semibold text-[#F4EFE6] mb-2">
                 {st.title}
               </h3>
-              <p className="text-sm text-[#B9B3A8] leading-relaxed">
+              <p className="text-sm text-[#A6AAB4] leading-relaxed">
                 {st.detail}
               </p>
             </div>
@@ -63,12 +63,12 @@ export default function PilotSection() {
         </div>
 
         {/* Value Anchor Strip */}
-        <div className="p-7 sm:p-8 rounded-md bg-[#131316] border border-[#2E2A24] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div className="p-7 sm:p-8 rounded-xl bg-[#18191E] border border-[#262830] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="space-y-1">
-            <h4 className="font-serif text-2xl text-[#F4EFE6]">
+            <h4 className="font-display font-semibold text-2xl text-[#F4EFE6]">
               One function. Clear evidence. Real improvement.
             </h4>
-            <p className="text-sm text-[#B9B3A8]">
+            <p className="text-sm text-[#A6AAB4]">
               What is the one thing you would like tested first?
             </p>
           </div>
@@ -77,7 +77,7 @@ export default function PilotSection() {
             href={SITE_CONFIG.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-md bg-[#8DB8E8] text-sm font-semibold text-[#0C0C0E] tracking-wide transition-colors hover:bg-[#a3c7ee] shrink-0"
+            className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-md bg-[#D9B36C] text-sm font-semibold text-[#111216] tracking-wide transition-colors hover:bg-[#E4C383] shrink-0"
           >
             <span>Suggest a test for us</span>
             <ArrowRight className="w-4 h-4" />

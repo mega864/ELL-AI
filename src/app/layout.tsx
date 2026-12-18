@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SITE_CONFIG } from "@/lib/constants";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -12,17 +12,17 @@ const inter = Inter({
   fallback: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
 });
 
-const playfair = Playfair_Display({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-serif",
+  weight: ["500", "600", "700"],
+  variable: "--font-jakarta",
   display: "swap",
   preload: false,
-  fallback: ["Georgia", "Times New Roman", "serif"],
+  fallback: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0C0C0E",
+  themeColor: "#111216",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -72,12 +72,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark scroll-smooth ${inter.variable} ${playfair.variable}`}
-      style={{ backgroundColor: "#0C0C0E", color: "#F4EFE6", colorScheme: "dark" }}
+      className={`dark scroll-smooth ${inter.variable} ${jakarta.variable}`}
+      style={{ backgroundColor: "#111216", color: "#F4EFE6", colorScheme: "dark" }}
     >
       <body
-        className="min-h-screen bg-[#0C0C0E] text-[#F4EFE6] antialiased selection:bg-[#8DB8E8] selection:text-[#0C0C0E] font-sans"
-        style={{ backgroundColor: "#0C0C0E", color: "#F4EFE6" }}
+        className="min-h-screen bg-[#111216] text-[#F4EFE6] antialiased selection:bg-[#D9B36C] selection:text-[#111216] font-sans"
+        style={{ backgroundColor: "#111216", color: "#F4EFE6" }}
       >
         {children}
       </body>

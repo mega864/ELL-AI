@@ -36,9 +36,9 @@ export default function Logo({ size = "md", className = "", onClick }: LogoProps
     >
       <div className={`relative flex items-center justify-center ${iconSizes[size]}`}>
         <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-          <rect x="2" y="2" width="24" height="24" rx="4" stroke="#2E2A24" strokeWidth="1.5" />
+          <rect x="2" y="2" width="24" height="24" rx="4" stroke="#262830" strokeWidth="1.5" />
           <path d="M7 8V20H19" stroke="#F4EFE6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="19" cy="8" r="2.75" fill="#8DB8E8" />
+          <circle cx="19" cy="8" r="2.75" fill="#D9B36C" />
         </svg>
       </div>
 
@@ -46,7 +46,7 @@ export default function Logo({ size = "md", className = "", onClick }: LogoProps
         <span className={`${textSizes[size]} font-bold tracking-wider text-[#F4EFE6]`}>
           ELL
         </span>
-        <span className="text-[#E0B04A] font-bold">.</span>
+        <span className="text-[#D9B36C] font-bold">.</span>
         <span className={`${textSizes[size]} font-bold tracking-wider text-[#F4EFE6]`}>
           AI
         </span>

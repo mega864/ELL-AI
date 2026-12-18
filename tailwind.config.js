@@ -9,18 +9,18 @@ const config = {
   theme: {
     extend: {
       colors: {
-        "bg-primary": "#0C0C0E",
-        "bg-secondary": "#131316",
-        "bg-surface": "#18171A",
+        "bg-primary": "#111216",
+        "bg-secondary": "#18191E",
+        "bg-surface": "#1F2128",
         "text-ivory": "#F4EFE6",
-        "text-muted": "#B9B3A8",
-        "accent-ice": "#8DB8E8",
-        "accent-gold": "#E0B04A",
-        "border-hairline": "#2E2A24",
+        "text-muted": "#A6AAB4",
+        "accent-gold": "#D9B36C",
+        "accent-gold-dim": "#9E824C",
+        "border-hairline": "#262830",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "Times New Roman", "serif"],
+        display: ["var(--font-jakarta)", "var(--font-inter)", "system-ui", "sans-serif"],
       },
     },
   },

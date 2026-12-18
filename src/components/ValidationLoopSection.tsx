@@ -54,15 +54,15 @@ export default function ValidationLoopSection() {
             <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#C8A96A] mb-3">
               Continuous Validation
             </div>
-            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#F4EFE6] tracking-tight leading-[1.12] mb-5">
+            <h2 className="font-display font-semibold text-3xl sm:text-5xl text-[#F4EFE6] tracking-tight leading-[1.12] mb-5">
               Engineer in control, at every step.
             </h2>
-            <p className="text-base sm:text-lg text-[#B9B3A8] leading-relaxed mb-8">
+            <p className="text-sm sm:text-lg text-[#A6AAB4] leading-relaxed mb-8">
               Tell ELL-AI what your product must do. It plans the tests, your engineer approves them, and the results show what failed, why, and what to test next.
             </p>
 
             {/* Interactive Step Readout */}
-            <div className="p-5 rounded-md bg-[#131316] border border-[#2E2A24] mb-6">
+            <div className="p-5 rounded-xl bg-[#18191E] border border-[#262830] mb-6">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8A96A]">
                   Step 0{current.num} of 07
@@ -78,7 +78,7 @@ export default function ValidationLoopSection() {
               <h3 className="text-lg font-semibold text-[#F4EFE6] mb-1">
                 {current.title}
               </h3>
-              <p className="text-sm text-[#B9B3A8] leading-relaxed">
+              <p className="text-sm text-[#A6AAB4] leading-relaxed">
                 {current.detail}
               </p>
             </div>
@@ -110,7 +110,7 @@ export default function ValidationLoopSection() {
                   cy="250"
                   r="142"
                   fill="none"
-                  stroke="#2E2A24"
+                  stroke="#262830"
                   strokeWidth="1"
                 />
                 {/* Gold ring */}
@@ -131,7 +131,7 @@ export default function ValidationLoopSection() {
                 <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#9A7F4F] mb-2">
                   Understand · Prove · Learn
                 </span>
-                <p className="font-serif text-2xl text-[#F4EFE6] leading-snug">
+                <p className="font-display font-semibold text-2xl text-[#F4EFE6] leading-snug">
                   Engineer in
                   <br />
                   control
@@ -166,10 +166,10 @@ export default function ValidationLoopSection() {
                     <span
                       className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-mono font-semibold border transition-all duration-200 ${
                         isSelected
-                          ? "bg-[#C8A96A] text-[#0C0C0E] border-[#C8A96A] scale-110"
+                          ? "bg-[#C8A96A] text-[#111216] border-[#C8A96A] scale-110"
                           : isLateStep
-                          ? "bg-[#0C0C0E] text-[#9A7F4F] border-[#9A7F4F] group-hover:border-[#C8A96A] group-hover:text-[#F4EFE6]"
-                          : "bg-[#0C0C0E] text-[#F4EFE6] border-[#C8A96A] group-hover:bg-[#131316]"
+                          ? "bg-[#111216] text-[#9A7F4F] border-[#9A7F4F] group-hover:border-[#C8A96A] group-hover:text-[#F4EFE6]"
+                          : "bg-[#111216] text-[#F4EFE6] border-[#C8A96A] group-hover:bg-[#18191E]"
                       }`}
                     >
                       {step.num}
@@ -177,8 +177,8 @@ export default function ValidationLoopSection() {
                     <span
                       className={`mt-1.5 px-2 py-0.5 rounded text-xs font-medium whitespace-nowrap transition-colors ${
                         isSelected
-                          ? "text-[#C8A96A] bg-[#0C0C0E]/90"
-                          : "text-[#F4EFE6] bg-[#0C0C0E]/80"
+                          ? "text-[#C8A96A] bg-[#111216]/90"
+                          : "text-[#F4EFE6] bg-[#111216]/80"
                       }`}
                     >
                       {step.title}
@@ -189,7 +189,7 @@ export default function ValidationLoopSection() {
             </div>
 
             {/* Mobile Vertical Loop */}
-            <div className="md:hidden relative pl-6 border-l border-[#2E2A24] space-y-5">
+            <div className="md:hidden relative pl-6 border-l border-[#262830] space-y-5">
               {loopSteps.map((step) => {
                 const isSelected = activeStep === step.num;
                 const isLateStep = step.num >= 6;
@@ -203,10 +203,10 @@ export default function ValidationLoopSection() {
                     <span
                       className={`absolute -left-[35px] top-0.5 w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-mono border ${
                         isSelected
-                          ? "bg-[#C8A96A] text-[#0C0C0E] border-[#C8A96A]"
+                          ? "bg-[#C8A96A] text-[#111216] border-[#C8A96A]"
                           : isLateStep
-                          ? "bg-[#0C0C0E] text-[#9A7F4F] border-[#9A7F4F]"
-                          : "bg-[#0C0C0E] text-[#F4EFE6] border-[#C8A96A]"
+                          ? "bg-[#111216] text-[#9A7F4F] border-[#9A7F4F]"
+                          : "bg-[#111216] text-[#F4EFE6] border-[#C8A96A]"
                       }`}
                     >
                       {step.num}
@@ -214,7 +214,7 @@ export default function ValidationLoopSection() {
                     <div className="text-sm font-semibold text-[#F4EFE6]">
                       {step.title}
                     </div>
-                    <div className="text-xs text-[#B9B3A8] leading-relaxed mt-0.5">
+                    <div className="text-xs text-[#A6AAB4] leading-relaxed mt-0.5">
                       {step.detail}
                     </div>
                   </button>
