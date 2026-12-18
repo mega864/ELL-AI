@@ -4,9 +4,25 @@ import React, { useState, useEffect, useCallback } from "react";
 import Logo from "./Logo";
 import { NAV_ITEMS } from "@/data/navigation";
 import { SITE_CONFIG } from "@/lib/constants";
+import { SectionKey } from "./PageShell";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
-export default function Navbar() {
+interface NavbarProps {
+  activeSection?: SectionKey;
+  onNavigate?: (href: string) => void;
+}
+
+const HREF_KEY: Record<string, SectionKey> = {
+  "#hero": "overview",
+  "#problem": "problem",
+  "#workflow": "workflow",
+  "#demo": "demo",
+  "#value": "value",
+  "#about": "about",
+  "#contact": "contact",
+};
+
+export default function Navbar({ activeSection = "overview", onNavigate }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -40,6 +56,14 @@ export default function Navbar() {
 
   const closeMenu = () => setMobileMenuOpen(false);
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(href);
+    }
+    closeMenu();
+  };
+
   return (
     <>
       <header
@@ -49,27 +73,40 @@ export default function Navbar() {
             : "bg-[#0C0C0E]/85 md:bg-transparent py-4 sm:py-5"
         }`}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex items-center justify-between">
-            <Logo size="md" />
+            <Logo size="md" onClick={() => onNavigate?.("#hero")} />
 
             {/* Desktop Nav */}
             <nav className="hidden md:flex items-center gap-7">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="text-sm font-medium text-[#B9B3A8] hover:text-[#F4EFE6] transition-colors"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === HREF_KEY[item.href];
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => handleLinkClick(e, item.href)}
+                    className={`text-sm font-medium transition-colors ${
+                      isActive
+                        ? "text-[#8DB8E8]"
+                        : "text-[#B9B3A8] hover:text-[#F4EFE6]"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
               <a
                 href="#contact"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F4EFE6] hover:text-[#C8A96A] transition-colors pl-2 border-l border-[#2E2A24]"
+                onClick={(e) => handleLinkClick(e, "#contact")}
+                className={`inline-flex items-center gap-1.5 text-sm font-medium transition-colors pl-2 border-l border-[#2E2A24] ${
+                  activeSection === "contact"
+                    ? "text-[#8DB8E8]"
+                    : "text-[#F4EFE6] hover:text-[#8DB8E8]"
+                }`}
               >
                 <span>Talk to us</span>
-                <ArrowUpRight className="w-4 h-4 text-[#C8A96A]" />
+                <ArrowUpRight className="w-4 h-4 text-[#8DB8E8]" />
               </a>
             </nav>
 
@@ -82,7 +119,7 @@ export default function Navbar() {
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? (
-                <X className="w-5 h-5 text-[#C8A96A]" />
+                <X className="w-5 h-5 text-[#8DB8E8]" />
               ) : (
                 <Menu className="w-5 h-5" />
               )}
@@ -101,24 +138,35 @@ export default function Navbar() {
         >
           <div className="flex flex-col flex-1 px-6 py-8 justify-between">
             <div className="flex flex-col divide-y divide-[#2E2A24]">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={closeMenu}
-                  className="flex items-center justify-between py-4 text-base font-medium text-[#F4EFE6] hover:text-[#C8A96A] transition-colors"
-                >
-                  <span>{item.label}</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#9A7F4F]" />
-                </a>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === HREF_KEY[item.href];
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => handleLinkClick(e, item.href)}
+                    className={`flex items-center justify-between py-4 text-base font-medium transition-colors ${
+                      isActive
+                        ? "text-[#8DB8E8]"
+                        : "text-[#F4EFE6] hover:text-[#8DB8E8]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ArrowUpRight className="w-4 h-4 text-[#E0B04A]" />
+                  </a>
+                );
+              })}
               <a
                 href="#contact"
-                onClick={closeMenu}
-                className="flex items-center justify-between py-4 text-base font-medium text-[#F4EFE6] hover:text-[#C8A96A] transition-colors"
+                onClick={(e) => handleLinkClick(e, "#contact")}
+                className={`flex items-center justify-between py-4 text-base font-medium transition-colors ${
+                  activeSection === "contact"
+                    ? "text-[#8DB8E8]"
+                    : "text-[#F4EFE6] hover:text-[#8DB8E8]"
+                }`}
               >
                 <span>Talk to us</span>
-                <ArrowUpRight className="w-4 h-4 text-[#C8A96A]" />
+                <ArrowUpRight className="w-4 h-4 text-[#8DB8E8]" />
               </a>
             </div>
 
@@ -128,7 +176,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={closeMenu}
-                className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 rounded-md bg-[#C8A96A] text-sm font-semibold text-[#0C0C0E] hover:bg-[#d6b97d] transition-colors"
+                className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 rounded-md bg-[#8DB8E8] text-sm font-semibold text-[#0C0C0E] hover:bg-[#a3c7ee] transition-colors"
               >
                 Talk to us on WhatsApp
               </a>

@@ -4,6 +4,7 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
+  { label: "Home", href: "#hero" },
   { label: "Why testing is hard", href: "#problem" },
   { label: "How ELL-AI works", href: "#workflow" },
   { label: "See ELL-AI in action", href: "#demo" },

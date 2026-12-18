@@ -14,8 +14,8 @@ const config = {
         "bg-surface": "#18171A",
         "text-ivory": "#F4EFE6",
         "text-muted": "#B9B3A8",
-        "accent-gold": "#C8A96A",
-        "accent-gold-dim": "#9A7F4F",
+        "accent-ice": "#8DB8E8",
+        "accent-gold": "#E0B04A",
         "border-hairline": "#2E2A24",
       },
       fontFamily: {

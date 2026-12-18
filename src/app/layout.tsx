@@ -76,7 +76,7 @@ export default function RootLayout({
       style={{ backgroundColor: "#0C0C0E", color: "#F4EFE6", colorScheme: "dark" }}
     >
       <body
-        className="min-h-screen bg-[#0C0C0E] text-[#F4EFE6] antialiased selection:bg-[#C8A96A] selection:text-[#0C0C0E] font-sans"
+        className="min-h-screen bg-[#0C0C0E] text-[#F4EFE6] antialiased selection:bg-[#8DB8E8] selection:text-[#0C0C0E] font-sans"
         style={{ backgroundColor: "#0C0C0E", color: "#F4EFE6" }}
       >
         {children}

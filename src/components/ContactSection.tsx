@@ -6,19 +6,19 @@ import { MessageSquare, ShieldCheck, ArrowUpRight } from "lucide-react";
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="py-16 sm:py-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="contact" className="py-12 sm:py-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pt-10 border-t border-[#2E2A24]">
 
           {/* Left: Editorial Heading & Copy */}
           <div className="lg:col-span-7">
-            <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#C8A96A] mb-3">
+            <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#E0B04A] mb-3">
               Start a conversation
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#F4EFE6] tracking-tight leading-[1.45] mb-4">
               What&apos;s the one thing you&apos;d like tested?
             </h2>
-            <p className="text-base text-[#C8A96A] font-medium mb-3">
+            <p className="text-base text-[#E0B04A] font-medium mb-3">
               One function. One setup. Clear evidence.
             </p>
             <p className="text-sm sm:text-base text-[#B9B3A8] max-w-xl leading-relaxed">
@@ -32,7 +32,7 @@ export default function ContactSection() {
               href={SITE_CONFIG.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-3 rounded-md bg-[#C8A96A] text-sm font-semibold text-[#0C0C0E] transition-colors hover:bg-[#d6b97d]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-3 rounded-md bg-[#8DB8E8] text-sm font-semibold text-[#0C0C0E] transition-colors hover:bg-[#a3c7ee]"
             >
               <MessageSquare className="w-4 h-4 shrink-0" />
               <span>{SITE_CONFIG.whatsappLabel}</span>
@@ -40,17 +40,17 @@ export default function ContactSection() {
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#B9B3A8]/80 lg:justify-end">
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#C8A96A]" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#8DB8E8]" />
                 <span>You&apos;ll talk directly to our engineering team.</span>
               </span>
               <a
                 href={SITE_CONFIG.companyLinkedInUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-[#F4EFE6] hover:text-[#C8A96A] transition-colors"
+                className="inline-flex items-center gap-1 font-medium text-[#F4EFE6] hover:text-[#8DB8E8] transition-colors"
               >
                 <span>Follow ELL-AI on LinkedIn</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#C8A96A]" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#8DB8E8]" />
               </a>
             </div>
           </div>
