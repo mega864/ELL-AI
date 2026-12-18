@@ -29,12 +29,12 @@ const steps = [
 
 export default function PilotSection() {
   return (
-    <section id="pilot" className="py-14 sm:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="pilot" className="py-10 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
 
         {/* Section Header */}
-        <div className="max-w-3xl mb-10">
-          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#C8A96A] mb-3">
+        <div className="max-w-4xl mb-8">
+          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#E0B04A] mb-3">
             How we work with you
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#F4EFE6] tracking-tight leading-[1.45] mb-4">
@@ -49,7 +49,7 @@ export default function PilotSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-14">
           {steps.map((st) => (
             <div key={st.step} className="pt-5 border-t border-[#2E2A24] flex flex-col">
-              <span className="font-serif text-2xl text-[#C8A96A] block mb-3">
+              <span className="font-serif text-2xl text-[#E0B04A] block mb-3">
                 {st.step}
               </span>
               <h3 className="text-base font-semibold text-[#F4EFE6] mb-2">
@@ -77,7 +77,7 @@ export default function PilotSection() {
             href={SITE_CONFIG.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-md bg-[#C8A96A] text-sm font-semibold text-[#0C0C0E] tracking-wide transition-colors hover:bg-[#d6b97d] shrink-0"
+            className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-md bg-[#8DB8E8] text-sm font-semibold text-[#0C0C0E] tracking-wide transition-colors hover:bg-[#a3c7ee] shrink-0"
           >
             <span>Suggest a test for us</span>
             <ArrowRight className="w-4 h-4" />

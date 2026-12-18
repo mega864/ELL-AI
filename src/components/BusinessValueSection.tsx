@@ -22,12 +22,12 @@ const pillars = [
 
 export default function BusinessValueSection() {
   return (
-    <section id="value" className="py-14 sm:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="value" className="py-10 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
 
         {/* Section Header */}
-        <div className="max-w-3xl mb-12">
-          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#C8A96A] mb-3">
+        <div className="max-w-4xl mb-10">
+          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#E0B04A] mb-3">
             Business Value
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#F4EFE6] tracking-tight leading-[1.45] mb-4">
@@ -42,13 +42,13 @@ export default function BusinessValueSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 mb-16">
           {pillars.map((pillar) => (
             <div key={pillar.num} className="flex flex-col">
-              {/* Gold top rule with dot */}
+              {/* Copper top rule with Ice Blue dot */}
               <div className="flex items-center mb-6" aria-hidden="true">
-                <span className="w-2 h-2 rounded-full bg-[#C8A96A] shrink-0" />
-                <div className="h-px flex-1 bg-[#9A7F4F]/60" />
+                <span className="w-2 h-2 rounded-full bg-[#8DB8E8] shrink-0" />
+                <div className="h-px flex-1 bg-[#E0B04A]/45" />
               </div>
 
-              <span className="font-serif text-2xl text-[#C8A96A] mb-2">
+              <span className="font-serif text-2xl text-[#E0B04A] mb-2">
                 {pillar.num}
               </span>
 
@@ -65,7 +65,7 @@ export default function BusinessValueSection() {
 
         {/* Next Step Strip */}
         <div className="pt-6 border-t border-[#2E2A24] flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-10">
-          <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#C8A96A] shrink-0">
+          <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#8DB8E8] shrink-0">
             Next Step
           </span>
           <p className="text-base font-medium text-[#F4EFE6]">

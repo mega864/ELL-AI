@@ -22,7 +22,7 @@ const gaps = [
     num: "03",
     title: "Nobody tests what they did not think of",
     problem: "Checklists cover what people expect, not the surprises.",
-    answer: "ELL-AI tries the just about too much cases, right at the limit and slightly beyond.",
+    answer: "ELL-AI tries the extreme cases, right at the limit and slightly beyond.",
     icon: EyeOff,
   },
   {
@@ -82,12 +82,12 @@ export default function ProblemSection() {
   }, [activeIndex, reducedMotion]);
 
   return (
-    <section id="problem" className="py-14 sm:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="problem" className="py-10 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
 
         {/* Section Header */}
-        <div className="max-w-3xl mb-10">
-          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#C8A96A] mb-3">
+        <div className="max-w-4xl mb-8">
+          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#E0B04A] mb-3">
             Why testing is hard
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#F4EFE6] tracking-tight leading-[1.45] mb-4">
@@ -104,7 +104,7 @@ export default function ProblemSection() {
           <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#B9B3A8]/70">
             The problem
           </span>
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#C8A96A]">
+          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8DB8E8]">
             What ELL-AI does
           </span>
         </div>
@@ -116,7 +116,7 @@ export default function ProblemSection() {
             aria-hidden="true"
           >
             <div
-              className="w-full bg-[#C8A96A] origin-top"
+              className="w-full bg-[#8DB8E8] origin-top"
               style={{
                 height: `${spineProgress}%`,
                 transition: reducedMotion ? "none" : "height 0.7s ease-out",
@@ -125,7 +125,7 @@ export default function ProblemSection() {
           </div>
 
           <div className="md:hidden mb-2">
-            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C8A96A]">
+            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#8DB8E8]">
               ELL-AI
             </span>
           </div>
@@ -150,8 +150,8 @@ export default function ProblemSection() {
                   <div
                     className="w-[12px] h-[12px] rounded-full border flex-shrink-0 z-10"
                     style={{
-                      borderColor: isActive ? "#C8A96A" : "#2E2A24",
-                      backgroundColor: isActive ? "#C8A96A" : "#0C0C0E",
+                      borderColor: isActive ? "#8DB8E8" : "#2E2A24",
+                      backgroundColor: isActive ? "#8DB8E8" : "#0C0C0E",
                       transition: reducedMotion ? "none" : "border-color 0.5s, background-color 0.5s",
                     }}
                     aria-hidden="true"
@@ -160,7 +160,7 @@ export default function ProblemSection() {
 
                 {/* Mobile inline node */}
                 <div className="md:hidden flex items-center gap-2.5 mb-2.5">
-                  <span className="text-xs font-mono text-[#C8A96A]">{gap.num}</span>
+                  <span className="text-xs font-mono text-[#E0B04A]">{gap.num}</span>
                   <span className="text-sm font-semibold text-[#F4EFE6]">{gap.title}</span>
                 </div>
 
@@ -171,7 +171,7 @@ export default function ProblemSection() {
                   }`}
                 >
                   <div className="hidden md:flex items-center gap-2 mb-2">
-                    <Icon className="w-4 h-4 text-[#9A7F4F] flex-shrink-0" aria-hidden="true" />
+                    <Icon className="w-4 h-4 text-[#E0B04A] flex-shrink-0" aria-hidden="true" />
                     <span className="text-xs font-semibold text-[#F4EFE6]">{gap.title}</span>
                   </div>
                   <p className="text-sm text-[#B9B3A8] leading-relaxed">{gap.problem}</p>
@@ -180,12 +180,12 @@ export default function ProblemSection() {
                 {/* Answer card */}
                 <div
                   className={`p-5 rounded-md bg-[#131316] border border-[#2E2A24] border-l-2 transition-colors duration-200 ${
-                    isHovered ? "border-[#9A7F4F]" : ""
+                    isHovered ? "border-[#8DB8E8]/50" : ""
                   }`}
-                  style={{ borderLeftColor: "#C8A96A" }}
+                  style={{ borderLeftColor: "#8DB8E8" }}
                 >
                   <div className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-[#C8A96A] flex-shrink-0 mt-0.5" aria-hidden="true" />
+                    <Check className="w-4 h-4 text-[#8DB8E8] flex-shrink-0 mt-0.5" aria-hidden="true" />
                     <p className="text-sm font-medium text-[#F4EFE6] leading-relaxed">{gap.answer}</p>
                   </div>
                 </div>
@@ -196,7 +196,7 @@ export default function ProblemSection() {
 
         {/* Bottom Summary */}
         <div className="mt-10 pt-6 border-t border-[#2E2A24] flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-8">
-          <span className="text-xs font-mono text-[#C8A96A] uppercase tracking-[0.2em] shrink-0">
+          <span className="text-xs font-mono text-[#E0B04A] uppercase tracking-[0.2em] shrink-0">
             The real gap
           </span>
           <p className="text-base font-medium text-[#F4EFE6]">

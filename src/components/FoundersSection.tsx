@@ -14,12 +14,12 @@ function LinkedInIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 export default function FoundersSection() {
   return (
-    <section id="about" className="py-14 sm:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="about" className="py-10 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
 
         {/* Section Header */}
-        <div className="max-w-3xl mb-12">
-          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#C8A96A] mb-3">
+        <div className="max-w-4xl mb-10">
+          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#E0B04A] mb-3">
             Our team
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#F4EFE6] tracking-tight leading-[1.45] mb-4">
@@ -38,11 +38,11 @@ export default function FoundersSection() {
             return (
               <div
                 key={founder.id}
-                className="p-6 rounded-md bg-[#131316] border border-[#2E2A24] hover:border-[#9A7F4F] transition-colors flex flex-col justify-between"
+                className="p-6 rounded-md bg-[#131316] border border-[#2E2A24] hover:border-[#E0B04A] transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="w-12 h-12 rounded bg-[#0C0C0E] border border-[#2E2A24] flex items-center justify-center mb-5">
-                    <span className="text-sm font-mono font-semibold text-[#C8A96A]">
+                    <span className="text-sm font-mono font-semibold text-[#8DB8E8]">
                       {founder.initials}
                     </span>
                   </div>
@@ -51,7 +51,7 @@ export default function FoundersSection() {
                     {founder.name}
                   </h3>
 
-                  <p className="text-xs font-mono uppercase tracking-wider text-[#C8A96A] mb-3">
+                  <p className="text-xs font-mono uppercase tracking-wider text-[#E0B04A] mb-3">
                     {founder.role}
                   </p>
 
@@ -69,9 +69,9 @@ export default function FoundersSection() {
                       className="inline-flex items-center gap-2 text-xs font-mono text-[#B9B3A8] hover:text-[#F4EFE6] transition-colors group"
                       aria-label={`${founder.name} on LinkedIn`}
                     >
-                      <LinkedInIcon className="w-3.5 h-3.5 text-[#9A7F4F] group-hover:text-[#C8A96A]" />
+                      <LinkedInIcon className="w-3.5 h-3.5 text-[#8DB8E8]/80 group-hover:text-[#8DB8E8]" />
                       <span>LinkedIn Profile</span>
-                      <ArrowUpRight className="w-3 h-3 text-[#9A7F4F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      <ArrowUpRight className="w-3 h-3 text-[#8DB8E8]/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </a>
                   ) : (
                     <span className="text-[11px] font-mono text-[#B9B3A8]/50">

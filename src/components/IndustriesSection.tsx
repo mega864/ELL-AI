@@ -70,12 +70,12 @@ export default function IndustriesSection() {
   };
 
   return (
-    <section id="industries" className="py-14 sm:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="industries" className="py-10 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
 
         {/* Section Header */}
-        <div className="max-w-3xl mb-8">
-          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#C8A96A] mb-3">
+        <div className="max-w-4xl mb-6">
+          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#E0B04A] mb-3">
             Where it helps
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#F4EFE6] tracking-tight leading-[1.45] mb-4">
@@ -92,11 +92,11 @@ export default function IndustriesSection() {
           aria-expanded={expanded}
           aria-controls="industries-list"
           onClick={handleToggle}
-          className="inline-flex items-center gap-2.5 min-h-[44px] px-5 py-2.5 rounded-md bg-[#131316] border border-[#2E2A24] hover:border-[#C8A96A] text-[#F4EFE6] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
+          className="inline-flex items-center gap-2.5 min-h-[44px] px-5 py-2.5 rounded-md bg-[#131316] border border-[#2E2A24] hover:border-[#8DB8E8] text-[#F4EFE6] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DB8E8]"
         >
           <span>{expanded ? "Show less" : "See where ELL-AI fits"}</span>
           <ChevronDown
-            className={`w-4 h-4 text-[#C8A96A] ${reducedMotion ? "" : "transition-transform duration-300"} ${
+            className={`w-4 h-4 text-[#8DB8E8] ${reducedMotion ? "" : "transition-transform duration-300"} ${
               expanded ? "rotate-180" : "rotate-0"
             }`}
             aria-hidden="true"
@@ -125,7 +125,7 @@ export default function IndustriesSection() {
                 return (
                   <div
                     key={ind.title}
-                    className={`p-6 rounded-md bg-[#131316] border border-[#2E2A24] hover:border-[#9A7F4F] flex flex-col ${
+                    className={`p-6 rounded-md bg-[#131316] border border-[#2E2A24] hover:border-[#E0B04A] flex flex-col ${
                       reducedMotion
                         ? ""
                         : `transition-all duration-300 ease-out ${
@@ -140,9 +140,9 @@ export default function IndustriesSection() {
                   >
                     <div className="flex items-center justify-between mb-4">
                       <div className="p-2 rounded bg-[#0C0C0E] border border-[#2E2A24]">
-                        <Icon className="w-5 h-5 text-[#C8A96A]" aria-hidden="true" />
+                        <Icon className="w-5 h-5 text-[#8DB8E8]" aria-hidden="true" />
                       </div>
-                      <span className="text-xs font-mono text-[#9A7F4F]">
+                      <span className="text-xs font-mono text-[#E0B04A]">
                         {ind.num}
                       </span>
                     </div>
@@ -164,7 +164,7 @@ export default function IndustriesSection() {
                 href={SITE_CONFIG.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-md bg-[#C8A96A] hover:bg-[#d6b97d] text-[#0C0C0E] text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-md bg-[#8DB8E8] hover:bg-[#a3c7ee] text-[#0C0C0E] text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DB8E8]"
               >
                 <span>Can ELL-AI test your product? Ask us</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
