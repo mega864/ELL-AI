@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SITE_CONFIG } from "@/lib/constants";
-import { Inter } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -12,8 +12,17 @@ const inter = Inter({
   fallback: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
 });
 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-serif",
+  display: "swap",
+  preload: false,
+  fallback: ["Georgia", "Times New Roman", "serif"],
+});
+
 export const viewport: Viewport = {
-  themeColor: "#1E1C1C",
+  themeColor: "#0C0C0E",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -25,6 +34,7 @@ export const metadata: Metadata = {
   keywords: [
     "ELL-AI",
     "AI hardware testing",
+    "continuous validation",
     "product testing",
     "automatic emergency braking demo",
     "find failures early",
@@ -62,12 +72,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark scroll-smooth ${inter.variable}`}
-      style={{ backgroundColor: "#1E1C1C", color: "#FFFFFF", colorScheme: "dark" }}
+      className={`dark scroll-smooth ${inter.variable} ${playfair.variable}`}
+      style={{ backgroundColor: "#0C0C0E", color: "#F4EFE6", colorScheme: "dark" }}
     >
       <body
-        className="min-h-screen bg-[#1E1C1C] text-white antialiased selection:bg-[#FF4545] selection:text-white font-[var(--font-inter),system-ui,sans-serif]"
-        style={{ backgroundColor: "#1E1C1C", color: "#FFFFFF" }}
+        className="min-h-screen bg-[#0C0C0E] text-[#F4EFE6] antialiased selection:bg-[#C8A96A] selection:text-[#0C0C0E] font-sans"
+        style={{ backgroundColor: "#0C0C0E", color: "#F4EFE6" }}
       >
         {children}
       </body>

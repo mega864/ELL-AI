@@ -5,6 +5,7 @@ import Logo from "./Logo";
 import { NAV_ITEMS } from "@/data/navigation";
 import { FOUNDERS_DATA } from "@/data/founders";
 import { SITE_CONFIG } from "@/lib/constants";
+import { ArrowUpRight } from "lucide-react";
 
 function LinkedInIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
@@ -18,32 +19,42 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="text-[#A1A5AD] pt-16 pb-12 bg-[#1E1C1C]/85 backdrop-blur-sm">
+    <footer className="text-[#B9B3A8] pt-16 pb-12 bg-[#0C0C0E]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-[#2E2C2C]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-[#2E2A24]">
 
           {/* Brand Col */}
           <div className="md:col-span-5 space-y-4">
-            <Logo size="md" showTagline={true} />
-            <p className="text-xs text-[#A1A5AD] max-w-sm leading-relaxed">
+            <Logo size="md" />
+            <p className="text-xs text-[#B9B3A8] max-w-sm leading-relaxed">
               {SITE_CONFIG.statement}
             </p>
-            <p className="text-[11px] font-mono text-zinc-500">
+            <p className="text-[11px] font-mono text-[#9A7F4F]">
               Connects through standard test equipment. Engineers always review and sign off.
             </p>
+            <a
+              href={SITE_CONFIG.companyLinkedInUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 pt-1 text-xs font-mono text-[#F4EFE6] hover:text-[#C8A96A] transition-colors"
+            >
+              <LinkedInIcon className="w-3.5 h-3.5 text-[#C8A96A]" />
+              <span>ELL-AI Company LinkedIn</span>
+              <ArrowUpRight className="w-3 h-3 text-[#9A7F4F]" />
+            </a>
           </div>
 
           {/* Nav Links */}
           <div className="md:col-span-3 space-y-2 text-xs">
-            <span className="font-mono uppercase tracking-wider text-white text-[11px] block mb-3 font-semibold">
+            <span className="font-mono uppercase tracking-[0.18em] text-[#F4EFE6] text-[11px] block mb-3 font-semibold">
               Navigation
             </span>
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="block text-[#A1A5AD] hover:text-white transition-colors py-1"
+                className="block text-[#B9B3A8] hover:text-[#F4EFE6] transition-colors py-1"
               >
                 {item.label}
               </a>
@@ -52,24 +63,24 @@ export default function Footer() {
 
           {/* Founders LinkedIn */}
           <div className="md:col-span-4 space-y-2 text-xs">
-            <span className="font-mono uppercase tracking-wider text-white text-[11px] block mb-3 font-semibold">
-              Founding Team
+            <span className="font-mono uppercase tracking-[0.18em] text-[#F4EFE6] text-[11px] block mb-3 font-semibold">
+              Team
             </span>
             {FOUNDERS_DATA.map((f) => (
               <div key={f.id} className="flex items-center justify-between py-1">
-                <span className="text-white">{f.name}</span>
+                <span className="text-[#F4EFE6]">{f.name}</span>
                 {f.linkedInUrl ? (
                   <a
                     href={f.linkedInUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#A1A5AD] hover:text-[#FF4545] transition-colors p-1"
+                    className="text-[#B9B3A8] hover:text-[#C8A96A] transition-colors p-1"
                     aria-label={`${f.name} LinkedIn`}
                   >
                     <LinkedInIcon className="w-3.5 h-3.5" />
                   </a>
                 ) : (
-                  <span className="text-[10px] font-mono text-zinc-600">Pending</span>
+                  <span className="text-[10px] font-mono text-[#B9B3A8]/50">Pending</span>
                 )}
               </div>
             ))}
@@ -78,12 +89,12 @@ export default function Footer() {
         </div>
 
         {/* Bottom copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-zinc-500 gap-3">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-[#B9B3A8]/70 gap-3">
           <span>&copy; {currentYear} ELL-AI. All rights reserved.</span>
           <div className="flex items-center gap-3 text-[11px]">
-            <span>AI Hardware Testing</span>
+            <span>Continuous Hardware Validation</span>
             <span>/</span>
-            <span className="text-[#FF4545]">Engineered for Reliability</span>
+            <span className="text-[#C8A96A]">Engineer in control</span>
           </div>
         </div>
 

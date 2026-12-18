@@ -46,7 +46,6 @@ export default function ProblemSection() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const spineRef = useRef<HTMLDivElement>(null);
   const [spineProgress, setSpineProgress] = useState(0);
 
   useEffect(() => {
@@ -67,7 +66,7 @@ export default function ProblemSection() {
             setActiveIndex((prev) => Math.max(prev, i));
           }
         },
-        { threshold: 0.4 }
+        { threshold: 0.35 }
       );
       obs.observe(el);
       observers.push(obs);
@@ -83,44 +82,41 @@ export default function ProblemSection() {
   }, [activeIndex, reducedMotion]);
 
   return (
-    <section id="problem" className="py-24">
+    <section id="problem" className="py-14 sm:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="text-sm sm:text-base font-semibold uppercase tracking-wider text-[#FF4545] mb-3">
+        <div className="max-w-3xl mb-10">
+          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#C8A96A] mb-3">
             Why testing is hard
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight mb-4">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#F4EFE6] tracking-tight leading-[1.45] mb-4">
             Testing physical products is slow, and problems still slip through.
           </h2>
-          <p className="text-lg text-[#A1A5AD] leading-relaxed">
+          <p className="text-base sm:text-lg text-[#B9B3A8] leading-relaxed">
             Most teams test with fixed checklists written by hand. But real life is messier. Heat, power changes and tiny delays can combine in ways nobody planned for, and the problem shows up late, when fixing it costs the most.
           </p>
         </div>
 
         {/* Desktop column headings */}
-        <div className="hidden md:grid md:grid-cols-[32px_1fr_1fr] gap-x-6 mb-4 pl-0">
+        <div className="hidden md:grid md:grid-cols-[32px_1fr_1fr] gap-x-6 mb-4">
           <div />
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[#A1A5AD]/60 pl-10">
+          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#B9B3A8]/70">
             The problem
           </span>
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[#A1A5AD]/60">
+          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#C8A96A]">
             What ELL-AI does
           </span>
         </div>
 
         {/* Spine + Rows */}
         <div className="relative">
-
-          {/* Vertical spine — desktop only */}
           <div
-            ref={spineRef}
-            className="hidden md:block absolute left-[15px] top-0 bottom-0 w-px bg-[#2E2C2C] overflow-hidden"
+            className="hidden md:block absolute left-[15px] top-0 bottom-0 w-px bg-[#2E2A24] overflow-hidden"
             aria-hidden="true"
           >
             <div
-              className="w-full bg-[#FF4545] origin-top transition-all duration-700 ease-out"
+              className="w-full bg-[#C8A96A] origin-top"
               style={{
                 height: `${spineProgress}%`,
                 transition: reducedMotion ? "none" : "height 0.7s ease-out",
@@ -128,9 +124,10 @@ export default function ProblemSection() {
             />
           </div>
 
-          {/* Mobile ELL-AI label shown once above first answer */}
-          <div className="md:hidden mb-1">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#FF4545]">ELL-AI</span>
+          <div className="md:hidden mb-2">
+            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C8A96A]">
+              ELL-AI
+            </span>
           </div>
 
           {gaps.map((gap, i) => {
@@ -141,66 +138,55 @@ export default function ProblemSection() {
             return (
               <div
                 key={gap.num}
-                ref={(el) => { rowRefs.current[i] = el; }}
+                ref={(el) => {
+                  rowRefs.current[i] = el;
+                }}
                 className="relative py-5 md:py-6 md:grid md:grid-cols-[32px_1fr_1fr] md:gap-x-6 cursor-default"
                 onMouseEnter={() => setHoveredIndex(i)}
                 onMouseLeave={() => setHoveredIndex(null)}
               >
                 {/* Spine node */}
-                <div className="hidden md:flex items-start justify-center pt-1">
+                <div className="hidden md:flex items-start justify-center pt-1.5">
                   <div
-                    className="w-[14px] h-[14px] rounded-full border-2 flex-shrink-0 transition-colors duration-500 z-10"
+                    className="w-[12px] h-[12px] rounded-full border flex-shrink-0 z-10"
                     style={{
-                      borderColor: isActive ? "#FF4545" : "#2E2C2C",
-                      backgroundColor: isActive ? "#FF4545" : "#1E1C1C",
+                      borderColor: isActive ? "#C8A96A" : "#2E2A24",
+                      backgroundColor: isActive ? "#C8A96A" : "#0C0C0E",
                       transition: reducedMotion ? "none" : "border-color 0.5s, background-color 0.5s",
                     }}
                     aria-hidden="true"
                   />
                 </div>
 
-                {/* Mobile: number node inline */}
-                <div className="md:hidden flex items-center gap-2 mb-2">
-                  <div
-                    className="w-[10px] h-[10px] rounded-full flex-shrink-0"
-                    style={{ backgroundColor: isActive ? "#FF4545" : "#2E2C2C" }}
-                    aria-hidden="true"
-                  />
-                  <span className="text-[10px] font-mono text-[#FF4545]">{gap.num}</span>
-                  <span className="text-sm font-bold text-white">{gap.title}</span>
+                {/* Mobile inline node */}
+                <div className="md:hidden flex items-center gap-2.5 mb-2.5">
+                  <span className="text-xs font-mono text-[#C8A96A]">{gap.num}</span>
+                  <span className="text-sm font-semibold text-[#F4EFE6]">{gap.title}</span>
                 </div>
 
                 {/* Problem card */}
                 <div
-                  className={`
-                    p-4 rounded-lg border border-dashed border-[#2E2C2C] bg-[#212121]
-                    mb-3 md:mb-0
-                    transition-opacity duration-200
-                    ${isHovered ? "opacity-70" : "opacity-100"}
-                  `}
+                  className={`p-5 rounded-md border border-dashed border-[#2E2A24] bg-[#131316]/60 mb-3 md:mb-0 transition-opacity duration-200 ${
+                    isHovered ? "opacity-75" : "opacity-100"
+                  }`}
                 >
                   <div className="hidden md:flex items-center gap-2 mb-2">
-                    <Icon className="w-4 h-4 text-[#A1A5AD]/60 flex-shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-bold text-white">{gap.title}</span>
+                    <Icon className="w-4 h-4 text-[#9A7F4F] flex-shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-semibold text-[#F4EFE6]">{gap.title}</span>
                   </div>
-                  <div className="md:hidden flex items-center gap-2 mb-1">
-                    <Icon className="w-4 h-4 text-[#A1A5AD]/60 flex-shrink-0" aria-hidden="true" />
-                  </div>
-                  <p className="text-sm text-[#A1A5AD] leading-relaxed">{gap.problem}</p>
+                  <p className="text-sm text-[#B9B3A8] leading-relaxed">{gap.problem}</p>
                 </div>
 
                 {/* Answer card */}
                 <div
-                  className={`
-                    p-4 rounded-lg bg-[#212121] border-l-[3px] border border-[#2E2C2C]
-                    transition-shadow duration-200
-                    ${isHovered ? "shadow-[0_0_20px_0_rgba(255,69,69,0.2)]" : ""}
-                  `}
-                  style={{ borderLeftColor: "#FF4545" }}
+                  className={`p-5 rounded-md bg-[#131316] border border-[#2E2A24] border-l-2 transition-colors duration-200 ${
+                    isHovered ? "border-[#9A7F4F]" : ""
+                  }`}
+                  style={{ borderLeftColor: "#C8A96A" }}
                 >
-                  <div className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#FF4545] flex-shrink-0 mt-0.5" aria-hidden="true" />
-                    <p className="text-sm font-medium text-white leading-relaxed">{gap.answer}</p>
+                  <div className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#C8A96A] flex-shrink-0 mt-0.5" aria-hidden="true" />
+                    <p className="text-sm font-medium text-[#F4EFE6] leading-relaxed">{gap.answer}</p>
                   </div>
                 </div>
               </div>
@@ -208,12 +194,12 @@ export default function ProblemSection() {
           })}
         </div>
 
-        {/* Banner */}
-        <div className="mt-10 p-6 rounded-lg bg-[#212121] border border-[#2E2C2C]">
-          <span className="text-xs font-mono text-[#FF4545] uppercase tracking-wider block mb-0.5">
+        {/* Bottom Summary */}
+        <div className="mt-10 pt-6 border-t border-[#2E2A24] flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-8">
+          <span className="text-xs font-mono text-[#C8A96A] uppercase tracking-[0.2em] shrink-0">
             The real gap
           </span>
-          <p className="text-base font-semibold text-white">
+          <p className="text-base font-medium text-[#F4EFE6]">
             Knowing which test to run next, and what the results mean.
           </p>
         </div>
