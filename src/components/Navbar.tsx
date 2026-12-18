@@ -69,8 +69,8 @@ export default function Navbar({ activeSection = "overview", onNavigate }: Navba
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "bg-[#0C0C0E]/95 backdrop-blur-md py-3.5 border-b border-[#2E2A24]"
-            : "bg-[#0C0C0E]/85 md:bg-transparent py-4 sm:py-5"
+            ? "bg-[#111216]/95 backdrop-blur-md py-3.5 border-b border-[#262830]"
+            : "bg-[#111216]/85 md:bg-transparent py-4 sm:py-5"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
@@ -88,8 +88,8 @@ export default function Navbar({ activeSection = "overview", onNavigate }: Navba
                     onClick={(e) => handleLinkClick(e, item.href)}
                     className={`text-sm font-medium transition-colors ${
                       isActive
-                        ? "text-[#8DB8E8]"
-                        : "text-[#B9B3A8] hover:text-[#F4EFE6]"
+                        ? "text-[#D9B36C]"
+                        : "text-[#A6AAB4] hover:text-[#F4EFE6]"
                     }`}
                   >
                     {item.label}
@@ -99,14 +99,14 @@ export default function Navbar({ activeSection = "overview", onNavigate }: Navba
               <a
                 href="#contact"
                 onClick={(e) => handleLinkClick(e, "#contact")}
-                className={`inline-flex items-center gap-1.5 text-sm font-medium transition-colors pl-2 border-l border-[#2E2A24] ${
+                className={`inline-flex items-center gap-1.5 text-sm font-medium transition-colors pl-2 border-l border-[#262830] ${
                   activeSection === "contact"
-                    ? "text-[#8DB8E8]"
-                    : "text-[#F4EFE6] hover:text-[#8DB8E8]"
+                    ? "text-[#D9B36C]"
+                    : "text-[#F4EFE6] hover:text-[#D9B36C]"
                 }`}
               >
                 <span>Talk to us</span>
-                <ArrowUpRight className="w-4 h-4 text-[#8DB8E8]" />
+                <ArrowUpRight className="w-4 h-4 text-[#D9B36C]" />
               </a>
             </nav>
 
@@ -114,12 +114,12 @@ export default function Navbar({ activeSection = "overview", onNavigate }: Navba
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md bg-[#131316] border border-[#2E2A24] text-[#B9B3A8] hover:text-[#F4EFE6]"
+              className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-[#18191E] border border-[#262830] text-[#A6AAB4] hover:text-[#F4EFE6]"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? (
-                <X className="w-5 h-5 text-[#8DB8E8]" />
+                <X className="w-5 h-5 text-[#D9B36C]" />
               ) : (
                 <Menu className="w-5 h-5" />
               )}
@@ -130,14 +130,14 @@ export default function Navbar({ activeSection = "overview", onNavigate }: Navba
 
       {mobileMenuOpen && (
         <div
-          className="md:hidden fixed inset-0 z-40 flex flex-col bg-[#0C0C0E] overflow-y-auto h-dvh"
+          className="md:hidden fixed inset-0 z-40 flex flex-col bg-[#111216] overflow-y-auto h-dvh"
           style={{ paddingTop: "76px" }}
           role="dialog"
           aria-modal="true"
           aria-label="Navigation menu"
         >
           <div className="flex flex-col flex-1 px-6 py-8 justify-between">
-            <div className="flex flex-col divide-y divide-[#2E2A24]">
+            <div className="flex flex-col divide-y divide-[#262830]">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === HREF_KEY[item.href];
                 return (
@@ -147,12 +147,12 @@ export default function Navbar({ activeSection = "overview", onNavigate }: Navba
                     onClick={(e) => handleLinkClick(e, item.href)}
                     className={`flex items-center justify-between py-4 text-base font-medium transition-colors ${
                       isActive
-                        ? "text-[#8DB8E8]"
-                        : "text-[#F4EFE6] hover:text-[#8DB8E8]"
+                        ? "text-[#D9B36C]"
+                        : "text-[#F4EFE6] hover:text-[#D9B36C]"
                     }`}
                   >
                     <span>{item.label}</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#E0B04A]" />
+                    <ArrowUpRight className="w-4 h-4 text-[#D9B36C]" />
                   </a>
                 );
               })}
@@ -161,22 +161,22 @@ export default function Navbar({ activeSection = "overview", onNavigate }: Navba
                 onClick={(e) => handleLinkClick(e, "#contact")}
                 className={`flex items-center justify-between py-4 text-base font-medium transition-colors ${
                   activeSection === "contact"
-                    ? "text-[#8DB8E8]"
-                    : "text-[#F4EFE6] hover:text-[#8DB8E8]"
+                    ? "text-[#D9B36C]"
+                    : "text-[#F4EFE6] hover:text-[#D9B36C]"
                 }`}
               >
                 <span>Talk to us</span>
-                <ArrowUpRight className="w-4 h-4 text-[#8DB8E8]" />
+                <ArrowUpRight className="w-4 h-4 text-[#D9B36C]" />
               </a>
             </div>
 
-            <div className="pt-6 border-t border-[#2E2A24]">
+            <div className="pt-6 border-t border-[#262830]">
               <a
                 href={SITE_CONFIG.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={closeMenu}
-                className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 rounded-md bg-[#8DB8E8] text-sm font-semibold text-[#0C0C0E] hover:bg-[#a3c7ee] transition-colors"
+                className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 rounded-md bg-[#D9B36C] text-sm font-semibold text-[#111216] hover:bg-[#E4C383] transition-colors"
               >
                 Talk to us on WhatsApp
               </a>

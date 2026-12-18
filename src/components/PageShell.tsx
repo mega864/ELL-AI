@@ -73,7 +73,13 @@ export default function PageShell() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#0C0C0E] text-[#F4EFE6] selection:bg-[#8DB8E8] selection:text-[#0C0C0E] relative flex flex-col">
+    <main
+      className="min-h-screen bg-[#111216] text-[#F4EFE6] selection:bg-[#D9B36C] selection:text-[#111216] relative flex flex-col"
+      style={{
+        backgroundImage:
+          "radial-gradient(ellipse 80% 40% at 50% 0%, rgba(217, 179, 108, 0.06), transparent 70%)",
+      }}
+    >
       <Navbar activeSection={activeSection} onNavigate={navigateTo} />
 
       <div className="flex-1">
