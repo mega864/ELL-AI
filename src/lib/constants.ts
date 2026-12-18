@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
   whatsappUrl: "https://wa.me/9543769185",
   whatsappLabel: "Chat with us on WhatsApp",
   companyLinkedInUrl: "https://www.linkedin.com/company/ellai-official/",
-  demoVideoUrl: "/demo-aeb.mp4",
+  demoVideoUrl: "/post.mp4",
   meta: {
     title: "ELL-AI | Continuous Hardware Validation",
     description: "ELL-AI plans hardware tests, runs them within engineer-approved limits, and turns every failure into clear engineering evidence.",
