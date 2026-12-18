@@ -4,77 +4,72 @@ import React from "react";
 import { ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 
-export default function PilotSection() {
-  const steps = [
-    {
-      step: "01",
-      title: "Pick one thing",
-      detail: "One function that matters, such as \"does it stop when something is in the way?\"",
-    },
-    {
-      step: "02",
-      title: "Agree on good",
-      detail: "We set the limits and what counts as a pass together.",
-    },
-    {
-      step: "03",
-      title: "Set it up safely",
-      detail: "We connect through a simulator or a small test setup.",
-    },
-    {
-      step: "04",
-      title: "Compare the results",
-      detail: "Time saved, extra problems found, and clear reasons for each failure.",
-    },
-  ];
+const steps = [
+  {
+    step: "01",
+    title: "Pick one thing",
+    detail: "One function that matters, such as whether it stops when something is in the way.",
+  },
+  {
+    step: "02",
+    title: "Agree on good",
+    detail: "We set the limits and what counts as a pass together.",
+  },
+  {
+    step: "03",
+    title: "Set it up safely",
+    detail: "We connect through a simulator or a small test setup.",
+  },
+  {
+    step: "04",
+    title: "Compare the results",
+    detail: "Time saved, extra problems found, and clear reasons for each failure.",
+  },
+];
 
+export default function PilotSection() {
   return (
-    <section id="pilot" className="py-24">
+    <section id="pilot" className="py-14 sm:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="text-sm sm:text-base font-semibold uppercase tracking-wider text-[#FF4545] mb-3">
+        <div className="max-w-3xl mb-10">
+          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#C8A96A] mb-3">
             How we work with you
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight mb-4">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#F4EFE6] tracking-tight leading-[1.45] mb-4">
             Start small. See the proof.
           </h2>
-          <p className="text-lg text-[#A1A5AD] leading-relaxed">
+          <p className="text-base sm:text-lg text-[#B9B3A8] leading-relaxed">
             No big commitment. We pick one thing to test and show you clear results.
           </p>
         </div>
 
         {/* 4 Steps Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-14">
           {steps.map((st) => (
-            <div
-              key={st.step}
-              className="p-6 rounded-xl bg-[#212121] border border-[#2E2C2C] flex flex-col justify-between"
-            >
-              <div>
-                <span className="text-3xl font-mono font-bold text-[#FF4545] block mb-4">
-                  {st.step}
-                </span>
-                <h3 className="text-base font-bold text-white mb-2">
-                  {st.title}
-                </h3>
-                <p className="text-xs text-[#A1A5AD] leading-relaxed">
-                  {st.detail}
-                </p>
-              </div>
+            <div key={st.step} className="pt-5 border-t border-[#2E2A24] flex flex-col">
+              <span className="font-serif text-2xl text-[#C8A96A] block mb-3">
+                {st.step}
+              </span>
+              <h3 className="text-base font-semibold text-[#F4EFE6] mb-2">
+                {st.title}
+              </h3>
+              <p className="text-sm text-[#B9B3A8] leading-relaxed">
+                {st.detail}
+              </p>
             </div>
           ))}
         </div>
 
         {/* Value Anchor Strip */}
-        <div className="p-8 rounded-xl bg-[#212121] border border-[#2E2C2C] flex flex-col lg:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center lg:text-left">
-            <h4 className="text-xl font-bold text-white">
+        <div className="p-7 sm:p-8 rounded-md bg-[#131316] border border-[#2E2A24] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="space-y-1">
+            <h4 className="font-serif text-2xl text-[#F4EFE6]">
               One function. Clear evidence. Real improvement.
             </h4>
-            <p className="text-sm text-[#A1A5AD]">
-              What&apos;s the one thing you&apos;d like tested?
+            <p className="text-sm text-[#B9B3A8]">
+              What is the one thing you would like tested first?
             </p>
           </div>
 
@@ -82,7 +77,7 @@ export default function PilotSection() {
             href={SITE_CONFIG.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#FF4545] text-sm font-semibold text-white tracking-wide transition-all hover:bg-[#e03a3a] shadow-lg shadow-[#FF4545]/20 shrink-0"
+            className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-md bg-[#C8A96A] text-sm font-semibold text-[#0C0C0E] tracking-wide transition-colors hover:bg-[#d6b97d] shrink-0"
           >
             <span>Suggest a test for us</span>
             <ArrowRight className="w-4 h-4" />

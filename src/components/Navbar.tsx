@@ -10,14 +10,12 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Scroll listener
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll while drawer is open; always clean up
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -29,7 +27,6 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  // Close on Escape key
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if (e.key === "Escape") setMobileMenuOpen(false);
   }, []);
@@ -45,36 +42,34 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ── Fixed Header ── z-50 so it always sits above the drawer (z-40) */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "bg-[#1E1C1C]/95 backdrop-blur-md py-3 shadow-lg shadow-black/40"
-            : "bg-[#1E1C1C]/80 md:bg-transparent md:backdrop-blur-none py-4 sm:py-5"
+            ? "bg-[#0C0C0E]/95 backdrop-blur-md py-3.5 border-b border-[#2E2A24]"
+            : "bg-[#0C0C0E]/85 md:bg-transparent py-4 sm:py-5"
         }`}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between">
-            {/* Brand */}
-            <Logo size="md" showTagline={true} />
+            <Logo size="md" />
 
             {/* Desktop Nav */}
-            <nav className="hidden md:flex items-center gap-8">
+            <nav className="hidden md:flex items-center gap-7">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="text-sm font-medium text-[#A1A5AD] hover:text-white transition-colors"
+                  className="text-sm font-medium text-[#B9B3A8] hover:text-[#F4EFE6] transition-colors"
                 >
                   {item.label}
                 </a>
               ))}
               <a
                 href="#contact"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A1A5AD] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F4EFE6] hover:text-[#C8A96A] transition-colors pl-2 border-l border-[#2E2A24]"
               >
                 <span>Talk to us</span>
-                <ArrowUpRight className="w-4 h-4 text-[#FF4545]" />
+                <ArrowUpRight className="w-4 h-4 text-[#C8A96A]" />
               </a>
             </nav>
 
@@ -82,12 +77,12 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden p-2 rounded-md bg-[#212121] border border-[#2E2C2C] text-[#A1A5AD] hover:text-white"
+              className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md bg-[#131316] border border-[#2E2A24] text-[#B9B3A8] hover:text-[#F4EFE6]"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? (
-                <X className="w-5 h-5 text-[#FF4545]" />
+                <X className="w-5 h-5 text-[#C8A96A]" />
               ) : (
                 <Menu className="w-5 h-5" />
               )}
@@ -96,53 +91,44 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* ── Mobile Drawer ──
-          Rendered OUTSIDE <header> so backdrop-filter on the header
-          does NOT make it the containing block for this fixed element.
-          z-40 keeps it below the header (z-50) so the close button is always clickable.
-          h-dvh uses dynamic viewport height so it fills the screen correctly
-          on mobile browsers that subtract the address bar.
-      */}
       {mobileMenuOpen && (
         <div
-          className="md:hidden fixed inset-0 z-40 flex flex-col bg-[#1E1C1C] overflow-y-auto"
-          style={{ paddingTop: "72px" }}  /* matches header height */
+          className="md:hidden fixed inset-0 z-40 flex flex-col bg-[#0C0C0E] overflow-y-auto h-dvh"
+          style={{ paddingTop: "76px" }}
           role="dialog"
           aria-modal="true"
           aria-label="Navigation menu"
         >
           <div className="flex flex-col flex-1 px-6 py-8 justify-between">
-            {/* Nav links */}
-            <div className="flex flex-col space-y-2">
+            <div className="flex flex-col divide-y divide-[#2E2A24]">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={closeMenu}
-                  className="flex items-center justify-between p-3 rounded-lg text-sm font-medium text-white hover:bg-[#212121] transition-colors"
+                  className="flex items-center justify-between py-4 text-base font-medium text-[#F4EFE6] hover:text-[#C8A96A] transition-colors"
                 >
                   <span>{item.label}</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#A1A5AD]" />
+                  <ArrowUpRight className="w-4 h-4 text-[#9A7F4F]" />
                 </a>
               ))}
               <a
                 href="#contact"
                 onClick={closeMenu}
-                className="flex items-center justify-between p-3 rounded-lg text-sm font-medium text-white hover:bg-[#212121] transition-colors"
+                className="flex items-center justify-between py-4 text-base font-medium text-[#F4EFE6] hover:text-[#C8A96A] transition-colors"
               >
                 <span>Talk to us</span>
-                <ArrowUpRight className="w-4 h-4 text-[#FF4545]" />
+                <ArrowUpRight className="w-4 h-4 text-[#C8A96A]" />
               </a>
             </div>
 
-            {/* WhatsApp CTA — anchored at the bottom */}
-            <div className="pt-6 border-t border-[#2E2C2C]">
+            <div className="pt-6 border-t border-[#2E2A24]">
               <a
                 href={SITE_CONFIG.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={closeMenu}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-[#FF4545] text-sm font-semibold text-white"
+                className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 rounded-md bg-[#C8A96A] text-sm font-semibold text-[#0C0C0E] hover:bg-[#d6b97d] transition-colors"
               >
                 Talk to us on WhatsApp
               </a>

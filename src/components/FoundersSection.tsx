@@ -14,19 +14,19 @@ function LinkedInIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 export default function FoundersSection() {
   return (
-    <section id="about" className="py-24">
+    <section id="about" className="py-14 sm:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="text-sm sm:text-base font-semibold uppercase tracking-wider text-[#FF4545] mb-3">
+        <div className="max-w-3xl mb-12">
+          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#C8A96A] mb-3">
             Our team
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight mb-4">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#F4EFE6] tracking-tight leading-[1.45] mb-4">
             Built by engineers who&apos;ve felt this problem.
           </h2>
-          <p className="text-lg text-[#A1A5AD] leading-relaxed">
-            We bring together systems engineering, AI product building and hands-on hardware testing.
+          <p className="text-base sm:text-lg text-[#B9B3A8] leading-relaxed">
+            We bring together hardware testing, automotive systems, AI engineering, and product execution.
           </p>
         </div>
 
@@ -38,44 +38,43 @@ export default function FoundersSection() {
             return (
               <div
                 key={founder.id}
-                className="p-6 rounded-xl bg-[#212121] border border-[#2E2C2C] hover:border-[#3D3A3A] transition-all flex flex-col justify-between"
+                className="p-6 rounded-md bg-[#131316] border border-[#2E2A24] hover:border-[#9A7F4F] transition-colors flex flex-col justify-between"
               >
                 <div>
-                  {/* Clean Initial Avatar */}
-                  <div className="w-14 h-14 rounded-lg bg-[#1E1C1C] border border-[#2E2C2C] flex items-center justify-center mb-5">
-                    <span className="text-lg font-mono font-bold text-white">
+                  <div className="w-12 h-12 rounded bg-[#0C0C0E] border border-[#2E2A24] flex items-center justify-center mb-5">
+                    <span className="text-sm font-mono font-semibold text-[#C8A96A]">
                       {founder.initials}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-white mb-1">
+                  <h3 className="text-lg font-semibold text-[#F4EFE6] mb-1">
                     {founder.name}
                   </h3>
 
-                  <p className="text-xs font-mono text-[#FF4545] mb-3">
+                  <p className="text-xs font-mono uppercase tracking-wider text-[#C8A96A] mb-3">
                     {founder.role}
                   </p>
 
-                  <p className="text-xs text-[#A1A5AD] leading-relaxed mb-6">
+                  <p className="text-xs text-[#B9B3A8] leading-relaxed mb-6">
                     {founder.bio}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#2E2C2C] mt-auto">
+                <div className="pt-4 border-t border-[#2E2A24] mt-auto">
                   {hasLinkedIn ? (
                     <a
                       href={founder.linkedInUrl!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-xs font-mono text-[#A1A5AD] hover:text-white transition-colors group"
+                      className="inline-flex items-center gap-2 text-xs font-mono text-[#B9B3A8] hover:text-[#F4EFE6] transition-colors group"
                       aria-label={`${founder.name} on LinkedIn`}
                     >
-                      <LinkedInIcon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#FF4545]" />
+                      <LinkedInIcon className="w-3.5 h-3.5 text-[#9A7F4F] group-hover:text-[#C8A96A]" />
                       <span>LinkedIn Profile</span>
-                      <ArrowUpRight className="w-3 h-3 text-[#A1A5AD] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      <ArrowUpRight className="w-3 h-3 text-[#9A7F4F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </a>
                   ) : (
-                    <span className="text-[11px] font-mono text-zinc-500">
+                    <span className="text-[11px] font-mono text-[#B9B3A8]/50">
                       Profile Link Pending
                     </span>
                   )}
